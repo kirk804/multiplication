@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Цикли в JS</title>
+</head>
+<body>
+
+  <!-- 1. Строка цифр 0123456789 -->
+  <div id="digitsText"></div>
+
+  <!-- 2. Ряд кнопок 0..9 -->
+  <div id="digitsButtons"></div>
+
+  <!-- 3. Скільки елементів створити? -->
+  <p>
+    <label for="countInput">Скільки елементів створити?</label>
+    <input type="number" id="countInput" value="5">
+    <button id="createBtn">ОК</button>
+  </p>
+  <div id="createdElements"></div>
+
+  <!-- 4. Генератор таблиці множення -->
+  <p>
+    <label for="numInput">Введіть число</label>
+    <input type="number" id="numInput" value="2">
+    <button id="multBtn">ОК</button>
+  </p>
+  <div id="multResult"></div>
+
+  <script>
+    // 1. Вывод 0123456789
+    let digits = '';
+    for (let i = 0; i <= 9; i++) {
+      digits += i;
+    }
+    document.getElementById('digitsText').textContent = digits;
+
+    // 2. Вывод кнопок 0..9
+    let btnsHtml = '';
+    for (let i = 0; i <= 9; i++) {
+      btnsHtml += `<button>${i}</button>`;
+    }
+    document.getElementById('digitsButtons').innerHTML = btnsHtml;
+
+    // 3. Создание элементов по кнопке ОК
+    document.getElementById('createBtn').addEventListener('click', () => {
+      const count = Number(document.getElementById('countInput').value);
+      let items = '';
+      for (let i = 1; i <= count; i++) {
+        items += `<span>Елемент ${i} </span>`;
+      }
+      document.getElementById('createdElements').innerHTML = items;
+    });
+
+    // 4. Таблица умножения
+    function showMultiplication() {
+      const num = Number(document.getElementById('numInput').value);
+      let output = '';
+      for (let i = 1; i <= 10; i++) {
+        output += `${num} * ${i} = ${num * i}<br>`;
+      }
+      document.getElementById('multResult').innerHTML = output;
+    }
+
+    document.getElementById('multBtn').addEventListener('click', showMultiplication);
+    showMultiplication();
+  </script>
+
+</body>
+</html>
